@@ -1,0 +1,71 @@
+:root {
+  --cream: #fff4e0;
+  --ink: #2a2036;
+  --text: var(--cream);
+  --shade: 30 18 44;
+  --display: "Imbue Variable", "Bodoni 72", Didot, serif;
+  --body: "Ysabeau Variable", "Gill Sans", Optima, sans-serif;
+  --gut: clamp(20px, 4.2vw, 68px);
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: #b98f97; -webkit-text-size-adjust: 100%; }
+body { font: 450 clamp(18px, 1.32vw, 22px)/1.5 var(--body); color: var(--text); overflow-x: clip; -webkit-font-smoothing: antialiased; transition: color 0.6s; }
+body.dark-ink { --text: var(--ink); --shade: 255 240 226; }
+
+#sky { position: fixed; inset: 0; width: 100%; height: 100lvh; display: block; touch-action: pan-y; }
+body.no-gl #sky { background: linear-gradient(#35558a, #7a7fa8 40%, #e59a86 66%, #ffcb84 74%, #75698f 75%, #2b3557); }
+
+.bar { position: fixed; z-index: 3; inset: 0 0 auto; padding: calc(var(--gut) * 0.55) var(--gut); display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+.bar button { pointer-events: auto; }
+.dusk { display: flex; align-items: center; gap: 18px; }
+.dusk svg { overflow: visible; flex: none; }
+.dusk path, .dusk line { fill: none; stroke: currentColor; stroke-width: 1; }
+.dusk path { opacity: 0.35; }
+.dusk line { opacity: 0.8; }
+.dusk circle { fill: currentColor; stroke: currentColor; stroke-width: 1.25; transition: fill-opacity 0.5s; }
+.dusk.down circle { fill-opacity: 0; }
+.dusk p { display: grid; line-height: 1.1; }
+.dusk time { font: 400 30px/1 var(--display); font-variant-numeric: tabular-nums lining-nums; letter-spacing: 0.01em; }
+.dusk span { font-size: 16px; margin-top: 3px; }
+.dusk span, .bar button, .keep { white-space: nowrap; }
+
+button { font: 550 17px/1 var(--body); color: inherit; background: none; border: 0; padding: 14px 0; min-height: 44px; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
+button:hover, a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; border-radius: 2px; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+
+main { position: relative; z-index: 2; pointer-events: none; }
+.ch { height: 250vh; }
+.ch.first { height: 210vh; }
+.ch.last { height: 170vh; }
+.pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: flex-end; padding: var(--gut); overflow: clip; }
+.right .pin { justify-content: flex-end; }
+h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.no-gl h1 { position: absolute; inset: 24vh auto auto var(--gut); width: auto; height: auto; clip-path: none; font: 300 22vw/0.8 var(--display); }
+
+.copy { position: relative; max-width: 33em; visibility: hidden; }
+.copy.on, .no-gl .copy { visibility: visible; }
+.copy.on :is(button, a) { pointer-events: auto; }
+/* a soft pool of shade keeps the words readable when birds pass behind them */
+.copy::before { content: ""; position: absolute; z-index: -1; inset: -46% -34% -60% -48%; background: radial-gradient(closest-side, rgb(var(--shade) / 0.66), rgb(var(--shade) / 0.50) 42%, rgb(var(--shade) / 0.18) 74%, rgb(var(--shade) / 0)); opacity: var(--a, 1); }
+h2 { font: 330 clamp(58px, 8.6vw, 152px)/0.86 var(--display); letter-spacing: -0.012em; max-width: 8.4em; margin-bottom: 0.26em; text-wrap: balance; }
+h2 .w { display: inline-block; white-space: nowrap; }
+h2 .c { display: inline-block; will-change: transform, opacity; }
+.copy > p { max-width: 31em; text-wrap: balance; opacity: var(--a, 1); }
+.copy .lede { font-size: clamp(20px, 1.75vw, 28px); line-height: 1.38; max-width: 25em; }
+.copy .hint { margin-top: 1em; font-weight: 600; }
+.copy #again { margin-top: 0.7em; font-size: 20px; opacity: var(--a, 1); }
+.copy .refs { font-size: 16px; margin-top: 0.8em; }
+.coarse { display: none; }
+@media (hover: none) { .coarse { display: inline; } .fine { display: none; } }
+body.hunting { cursor: none; }
+
+@media (max-width: 700px) {
+  h2 { font-size: clamp(50px, 15.5vw, 84px); }
+  .dusk svg { width: 66px; height: 22px; }
+  .dusk { gap: 10px; }
+  .bar button { font-size: 16px; }
+  .dusk time { font-size: 26px; }
+  .pin { padding-bottom: calc(var(--gut) + 18px); }
+}
+@media (max-height: 560px) { h2 { font-size: clamp(40px, 13vh, 80px); } }

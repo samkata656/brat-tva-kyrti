@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murmuration</title>
+<meta name="claude:search" content="An immersive WebGL page about a starling murmuration over a marsh at midwinter dusk. Scrolling lowers the sun and flies the camera through eight scenes, from the first arrivals to dawn. The cursor becomes a falcon that splits a live, GPU-simulated flock. Painterly sunset skies, reflective water, reeds, optional sound.">
+<meta name="description" content="A winter dusk over the Avalon Marshes, with a live flock of starlings. Scroll to bring the sun down.">
+<meta name="theme-color" content="#7a7fa8">
+<script type="module" src="/src/main.js"></script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <div class="dusk" id="dusk">
+    <svg viewBox="0 0 120 40" width="120" height="40" aria-hidden="true">
+      <path class="arc" d="M2 6 C 22 8, 34 20, 44 24 S 66 37, 82 36 S 104 22, 118 10"/>
+      <line x1="0" y1="24" x2="120" y2="24"/>
+      <circle id="sun" r="4" cx="2" cy="6"/>
+    </svg>
+    <p><time id="clock">15:41</time><span id="state">Sunset in 23 min</span></p>
+  </div>
+  <button id="sound" type="button" aria-pressed="false">Turn sound on</button>
+</header>
+
+<main>
+  <section class="ch first" data-tone="light">
+    <div class="pin">
+      <h1>Murmuration</h1>
+      <div class="copy">
+        <p class="lede">Midwinter on the Avalon Marshes, Somerset. The sun has <span class="keep">twenty-three</span> minutes left, and <span class="n">131,072</span> starlings are on their way home.</p>
+        <p class="hint">Scroll to bring on the dusk</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" data-tone="light">
+    <div class="pin">
+      <div class="copy">
+        <h2>They come home from every direction</h2>
+        <p>All day they fed in small groups, miles apart. Now every group turns for the same few acres of reed, and where they meet, the sky starts to move.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" data-tone="light">
+    <div class="pin">
+      <div class="copy">
+        <h2>Each bird watches seven others</h2>
+        <p>Nobody leads. Physicists filming flocks over Rome found that a starling keeps track of its six or seven nearest neighbours, however far apart they are. Each of those watches seven more.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch hunt" data-tone="light">
+    <div class="pin">
+      <div class="copy">
+        <h2>You are the falcon</h2>
+        <p><span class="fine">Move to hunt. Click to strike.</span><span class="coarse">Tap the flock to strike.</span> The dark band running away from you is birds rolling aside, one after the next. It crosses the flock faster than the birds themselves are flying.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" data-tone="light">
+    <div class="pin">
+      <div class="copy">
+        <h2>For one second, a single animal</h2>
+        <p>On 2 March 2021, over Lough Ennell in Ireland, a flock drew itself into one enormous bird. The photographer who caught it had already made some fifty trips to the lake.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch right" data-tone="light">
+    <div class="pin">
+      <div class="copy">
+        <h2>Then one bird drops</h2>
+        <p>The rest pour after it. Within minutes a whole skyful has gone into the reeds.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" data-tone="light">
+    <div class="pin">
+      <div class="copy">
+        <h2>All of them, asleep</h2>
+        <p><span class="n">131,072</span> birds, packed along the stems above the water. Now and then one changes its mind about where to sit.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch last" data-tone="dark">
+    <div class="pin">
+      <div class="copy">
+        <h2>At first light they leave in rings</h2>
+        <p>In the 1950s, radar crews in England kept seeing circles open across their screens at sunrise. They called them ring angels. They were starlings, leaving the roost wave after wave.</p>
+        <button id="again" type="button">Watch the sun go down again</button>
+        <p class="refs">Read more about <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2234121">the seven neighbours</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4564680">the dark bands</a>, <a href="https://www.irishtimes.com/culture/tv-radio-web/murmuration-of-starlings-how-our-stunning-front-page-photograph-was-taken-1.4501033">the Lough Ennell photograph</a> and <a href="https://ieee-aess.org/node/2992">ring angels</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
